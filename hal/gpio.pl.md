@@ -1,4 +1,4 @@
----
+<!--
 id: GPIO
 title: Wejścia i wyjścia ogólnego przeznaczenia
 version: 0.6.1
@@ -11,7 +11,7 @@ updated: 2026-10-23
 logo: opencplc.svg
 subject: Jak pin GPIO jest konfigurowany, ustawiany i odczytywany oraz jak zgłasza przerwanie od zbocza
 keywords: GPIO, pin, port, wejście, wyjście, funkcja alternatywna, tryb analogowy, push-pull, open-drain, pull-up, pull-down, reverse, EXTI, przerwanie, OpenCPLC
----
+-->
 
 # Wejścia i wyjścia ogólnego przeznaczenia
 
@@ -23,7 +23,7 @@ Programy na sterownikach OpenCPLC korzystają z `DIN` i `DOUT`, zbudowanych na G
 <!-- group -->
 ## Tryby
 
-![Tryby pinu](../.img/gpio-modes-PL.svg)
+![Tryby pinu](.img/gpio-modes-PL.svg)
 <!-- /group -->
 
 - `alternate` wybiera peryferium numerem z tabeli funkcji alternatywnych w karcie katalogowej. Sterowniki UART, SPI i I2C konfigurują swoje piny z mapy pinów `GPIO_Map_t`, więc w programie rzadko jest to potrzebne.
@@ -33,7 +33,7 @@ Programy na sterownikach OpenCPLC korzystają z `DIN` i `DOUT`, zbudowanych na G
 <!-- group -->
 ## Wyjście
 
-![Push-pull i open-drain](../.img/gpio-output-PL.svg)
+![Push-pull i open-drain](.img/gpio-output-PL.svg)
 <!-- /group -->
 
 - Push-pull wymusza oba stany: górny tranzystor łączy pin z VDD, a dolny z GND.
@@ -43,7 +43,7 @@ Programy na sterownikach OpenCPLC korzystają z `DIN` i `DOUT`, zbudowanych na G
 <!-- group -->
 ## Wejście
 
-![Pull-up i pull-down](../.img/gpio-input-PL.svg)
+![Pull-up i pull-down](.img/gpio-input-PL.svg)
 <!-- /group -->
 
 Wejście, którego nic nie wymusza, jest pływające: zbiera zakłócenia i daje przypadkowy odczyt.
@@ -53,7 +53,7 @@ Wewnętrzny rezystor jest słaby, więc długi przewód albo silne zakłócenia 
 <!-- group -->
 ## Poziom logiczny
 
-![Aktywny stanem wysokim i niskim](../.img/gpio-reverse-PL.svg)
+![Aktywny stanem wysokim i niskim](.img/gpio-reverse-PL.svg)
 <!-- /group -->
 
 `reverse` odwraca logikę: `GPIO_Set` ustawia na pinie stan niski, a `GPIO_In` odczytuje stan niski jako `true`.

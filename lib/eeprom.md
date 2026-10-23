@@ -1,4 +1,4 @@
----
+<!--
 id: EEPROM
 title: Flash EEPROM Emulation
 version: 0.6.0
@@ -11,17 +11,17 @@ updated: 2026-10-22
 logo: opencplc.svg
 subject: How EEPROM keeps settings under keys in MCU flash and survives power cuts
 keywords: EEPROM, emulation, flash, key, value, slot, rewrite, generation, power cut, OpenCPLC
----
+-->
 
 # Flash EEPROM Emulation
 
 EEPROM keeps settings in MCU flash under 32-bit keys, for example a setpoint, a calibration or a counter.
 The microcontroller has no EEPROM of its own, so the library emulates one in flash.
-Like [PDB](pdb.md), it never changes what is written: a new value goes into a new slot, and reading takes the newest one.
+Like [PDB](pdb), it never changes what is written: a new value goes into a new slot, and reading takes the newest one.
 
 ## Slots and halves
 
-![EEPROM halves](../.img/eeprom-halves-EN.svg)
+![EEPROM halves](.img/eeprom-halves-EN.svg)
 
 - The store takes an even number of flash pages and splits them into two halves, A and B. One half takes writes, the other stays erased.
 - Every write adds one 8-byte slot: the key and the value, 4 bytes each. A key written again takes a new slot, and the newest one wins.
@@ -30,7 +30,7 @@ Like [PDB](pdb.md), it never changes what is written: a new value goes into a ne
 
 ## Rewrite
 
-![Rewrite of a full half](../.img/eeprom-rewrite-EN.svg)
+![Rewrite of a full half](.img/eeprom-rewrite-EN.svg)
 
 When the active half is full, EEPROM rewrites it into the other one, in this order:
 
@@ -44,7 +44,7 @@ A key that does not fit in the half is lost in the rewrite, so the set of keys h
 
 ## Power cuts
 
-![Power cuts](../.img/eeprom-power-cut-EN.svg)
+![Power cuts](.img/eeprom-power-cut-EN.svg)
 
 Power can go out at any moment. At the next start `EEPROM_Init` reads both halves and tells what was going on:
 

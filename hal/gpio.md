@@ -1,4 +1,4 @@
----
+<!--
 id: GPIO
 title: General-Purpose Input/Output
 version: 0.6.1
@@ -11,7 +11,7 @@ updated: 2026-10-23
 logo: opencplc.svg
 subject: How a GPIO pin is configured, driven and read, and how it raises an interrupt on an edge
 keywords: GPIO, pin, port, input, output, alternate function, analog, push-pull, open-drain, pull-up, pull-down, reverse, EXTI, interrupt, OpenCPLC
----
+-->
 
 # General-Purpose Input/Output
 
@@ -23,7 +23,7 @@ Programs on OpenCPLC controllers use `DIN` and `DOUT`, built on GPIO, while driv
 <!-- group -->
 ## Modes
 
-![Pin modes](../.img/gpio-modes-EN.svg)
+![Pin modes](.img/gpio-modes-EN.svg)
 <!-- /group -->
 
 - `alternate` picks the peripheral by its number in the alternate function table of the datasheet. Drivers of UART, SPI and I2C set their pins from a pin map, `GPIO_Map_t`, so a program rarely needs to.
@@ -33,7 +33,7 @@ Programs on OpenCPLC controllers use `DIN` and `DOUT`, built on GPIO, while driv
 <!-- group -->
 ## Output
 
-![Push-pull and open-drain](../.img/gpio-output-EN.svg)
+![Push-pull and open-drain](.img/gpio-output-EN.svg)
 <!-- /group -->
 
 - Push-pull drives both levels: the upper transistor connects the pin to VDD, the lower one to GND.
@@ -43,7 +43,7 @@ Programs on OpenCPLC controllers use `DIN` and `DOUT`, built on GPIO, while driv
 <!-- group -->
 ## Input
 
-![Pull-up and pull-down](../.img/gpio-input-EN.svg)
+![Pull-up and pull-down](.img/gpio-input-EN.svg)
 <!-- /group -->
 
 An input nothing drives is floating: it picks up interference and reads at random.
@@ -53,7 +53,7 @@ The internal resistor is weak, so a long cable or strong interference in the mac
 <!-- group -->
 ## Logic level
 
-![Active high and active low](../.img/gpio-reverse-EN.svg)
+![Active high and active low](.img/gpio-reverse-EN.svg)
 <!-- /group -->
 
 `reverse` turns the logic over: `GPIO_Set` drives the pin low, and `GPIO_In` reads a low pin as `true`.

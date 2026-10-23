@@ -1,4 +1,4 @@
----
+<!--
 id: START-STOP
 title: Start-Stop in ST, LAD and C
 version: 0.6.1
@@ -11,7 +11,7 @@ updated: 2026-10-23
 logo: opencplc.svg
 subject: The same start-stop system in ST, LAD and ANSI C with the OpenCPLC libraries
 keywords: start-stop, ST, structured text, LAD, ladder logic, ANSI C, IEC 61131-3, self-holding contact, set, reset, DIN, DOUT, OpenCPLC
----
+-->
 
 # Start-Stop in ST, LAD and C
 
@@ -55,7 +55,7 @@ END_PROGRAM
 <!-- group -->
 ## Start-stop in LAD
 
-![Start-stop in LAD](../.img/start-stop-lad-EN.svg "max_h=90")
+![Start-stop in LAD](.img/start-stop-lad-EN.svg "max_h=90")
 <!-- /group -->
 
 In every PLC cycle a coil takes the result of its rung, so without an extra contact `motor_running` would drop as soon as start is released.
@@ -65,7 +65,7 @@ ST and C need no such contact, as a variable keeps its value until it is written
 <!-- group -->
 ## Start-stop in LAD with S and R coils
 
-![Start-stop in LAD with S and R coils](../.img/start-stop-lad-sr-EN.svg "max_h=90")
+![Start-stop in LAD with S and R coils](.img/start-stop-lad-sr-EN.svg "max_h=90")
 <!-- /group -->
 
 A coil `S` _(set)_ turns `motor_running` on, and it stays on until a coil `R` _(reset)_ turns it off.

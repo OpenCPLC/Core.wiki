@@ -1,4 +1,4 @@
----
+<!--
 id: PDB
 title: Pico Database
 version: 0.6.0
@@ -11,7 +11,7 @@ updated: 2026-10-22
 logo: opencplc.svg
 subject: How PDB keeps small records in MCU flash and survives power cuts
 keywords: PDB, pico database, flash, record, CRC, ring, power cut, mailbox, event journal, factory data, OpenCPLC
----
+-->
 
 # Pico Database
 
@@ -22,7 +22,7 @@ So PDB never changes anything, it only adds new lines.
 <!-- group -->
 ## Page and record
 
-![PDB page](../.img/pdb-page-EN.svg)
+![PDB page](.img/pdb-page-EN.svg)
 <!-- /group -->
 
 - Each page starts with a header, written right after the page is erased, so a page without a header holds nothing.
@@ -32,7 +32,7 @@ So PDB never changes anything, it only adds new lines.
 <!-- group -->
 ## Two pages in a ring
 
-![Two pages in a ring](../.img/pdb-ring-EN.svg)
+![Two pages in a ring](.img/pdb-ring-EN.svg)
 <!-- /group -->
 
 When the newer page is full, PDB erases the older one and writes there, so one full page of history always stays.
@@ -41,7 +41,7 @@ Data that must never be lost, factory data for example, sits on one page without
 <!-- group -->
 ## Power cuts
 
-![Power cuts](../.img/pdb-power-cut-EN.svg)
+![Power cuts](.img/pdb-power-cut-EN.svg)
 <!-- /group -->
 
 Power can go out at any moment, and every case has its answer:
@@ -55,7 +55,7 @@ Reading never writes, and PDB never erases a whole database because of an error.
 <!-- group -->
 ## Uses
 
-![PDB uses](../.img/pdb-uses-EN.svg)
+![PDB uses](.img/pdb-uses-EN.svg)
 <!-- /group -->
 
 Every use is a plain PDB with its own record and mode:

@@ -1,4 +1,4 @@
----
+<!--
 id: PDB
 title: Pico Database
 version: 0.6.0
@@ -11,7 +11,7 @@ updated: 2026-10-22
 logo: opencplc.svg
 subject: Jak PDB przechowuje małe rekordy w pamięci flash mikrokontrolera i jak obsługuje zanik zasilania
 keywords: PDB, pico database, pamięć flash, rekord, CRC, pierścień, zanik zasilania, mailbox, dziennik zdarzeń, dane fabryczne, OpenCPLC
----
+-->
 
 # Pico Database
 
@@ -22,7 +22,7 @@ Dlatego PDB niczego nie zmienia, tylko dopisuje kolejne rekordy.
 <!-- group -->
 ## Strona i rekord
 
-![Strona PDB](../.img/pdb-page-PL.svg)
+![Strona PDB](.img/pdb-page-PL.svg)
 <!-- /group -->
 
 - Każda strona zaczyna się nagłówkiem zapisywanym zaraz po jej skasowaniu, więc strona bez nagłówka nie zawiera danych.
@@ -32,7 +32,7 @@ Dlatego PDB niczego nie zmienia, tylko dopisuje kolejne rekordy.
 <!-- group -->
 ## Dwie strony w pierścieniu
 
-![Dwie strony w pierścieniu](../.img/pdb-ring-PL.svg)
+![Dwie strony w pierścieniu](.img/pdb-ring-PL.svg)
 <!-- /group -->
 
 Gdy nowsza strona się zapełni, PDB kasuje starszą i zapisuje dalej na niej, więc zawsze zostaje jedna pełna strona historii.
@@ -41,7 +41,7 @@ Dane, których nie wolno stracić, na przykład dane fabryczne, zajmują jedną 
 <!-- group -->
 ## Zanik zasilania
 
-![Zanik zasilania](../.img/pdb-power-cut-PL.svg)
+![Zanik zasilania](.img/pdb-power-cut-PL.svg)
 <!-- /group -->
 
 Zasilanie może zaniknąć w dowolnej chwili, a PDB obsługuje każdy z trzech przypadków:
@@ -55,7 +55,7 @@ Odczyt niczego nie zapisuje, a PDB nigdy nie kasuje całej bazy z powodu błędu
 <!-- group -->
 ## Wykorzystanie
 
-![Wykorzystanie PDB](../.img/pdb-uses-PL.svg)
+![Wykorzystanie PDB](.img/pdb-uses-PL.svg)
 <!-- /group -->
 
 Każde wykorzystanie to zwykła baza PDB z własnym rekordem i trybem:

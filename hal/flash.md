@@ -1,4 +1,4 @@
----
+<!--
 id: FLASH
 title: Flash Memory Driver
 version: 0.6.0
@@ -11,18 +11,18 @@ updated: 2026-10-21
 logo: opencplc.svg
 subject: How FLASH erases pages, writes doublewords, reads them through ECC and keeps one record
 keywords: FLASH, flash memory, page, doubleword, ECC, NMI, record, power cut, OpenCPLC
----
+-->
 
 # Flash Memory Driver
 
 FLASH is the lowest storage layer of Core: it erases pages, writes doublewords and reads them back through ECC.
-[PDB](../lib/pdb.md) and [EEPROM](../lib/eeprom.md) are built on it, and `FLASH_Save` keeps one record of any size.
+[PDB](pdb) and [EEPROM](eeprom) are built on it, and `FLASH_Save` keeps one record of any size.
 Like a notebook written in pen, flash takes a doubleword once, and only a whole page can be erased.
 
 <!-- group -->
 ## Pages and doublewords
 
-![Page and doubleword](../.img/flash-page-EN.svg)
+![Page and doubleword](.img/flash-page-EN.svg)
 <!-- /group -->
 
 - Flash is divided into pages, `2kB` on STM32G0 and `4kB` on STM32WB. `FLASH_PAGES` gives their number, on WB only the pages of the application core, below the area of the radio stack.
@@ -33,7 +33,7 @@ Like a notebook written in pen, flash takes a doubleword once, and only a whole 
 <!-- group -->
 ## Reading through ECC
 
-![Reading through ECC](../.img/flash-read-EN.svg)
+![Reading through ECC](.img/flash-read-EN.svg)
 <!-- /group -->
 
 A write cut by a reset or a power loss can leave a doubleword ECC cannot read, and on STM32 such a read raises an NMI that stops the chip.
@@ -46,7 +46,7 @@ A write cut by a reset or a power loss can leave a doubleword ECC cannot read, a
 <!-- group -->
 ## Record
 
-![Record on a page](../.img/flash-record-EN.svg)
+![Record on a page](.img/flash-record-EN.svg)
 <!-- /group -->
 
 `FLASH_Save` keeps one record, from a byte up to several pages: it erases the pages, writes the body and writes the header last, the size and its complement.
@@ -60,7 +60,7 @@ A write cut by a reset or a power loss can leave a doubleword ECC cannot read, a
 <!-- group -->
 ## Power cuts
 
-![Power cuts](../.img/flash-power-cut-EN.svg)
+![Power cuts](.img/flash-power-cut-EN.svg)
 <!-- /group -->
 
 - Cut while erasing: the page is not erased whole. `FLASH_Erase` counts a bit ECC corrected as not erased, so it erases the page again instead of skipping it.

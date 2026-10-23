@@ -1,4 +1,4 @@
----
+<!--
 id: START-STOP
 title: Start-stop w ST, LAD i C
 version: 0.6.1
@@ -11,7 +11,7 @@ updated: 2026-10-23
 logo: opencplc.svg
 subject: Ten sam układ start-stop w językach ST, LAD i ANSI C z bibliotekami OpenCPLC
 keywords: start-stop, ST, tekst strukturalny, LAD, język drabinkowy, ANSI C, IEC 61131-3, styk samopodtrzymujący, set, reset, DIN, DOUT, OpenCPLC
----
+-->
 
 # Start-stop w ST, LAD i C
 
@@ -55,7 +55,7 @@ END_PROGRAM
 <!-- group -->
 ## Start-stop w LAD
 
-![Start-stop w LAD](../.img/start-stop-lad-PL.svg "max_h=90")
+![Start-stop w LAD](.img/start-stop-lad-PL.svg "max_h=90")
 <!-- /group -->
 
 W każdym cyklu PLC cewka przyjmuje wynik swojego szczebla, więc bez dodatkowego styku cewka `motor_running` wyłączyłaby się po zwolnieniu startu.
@@ -65,7 +65,7 @@ W ST i C ten styk jest zbędny, bo zmienna zachowuje wartość do następnego za
 <!-- group -->
 ## Start-stop w LAD z cewkami S i R
 
-![Start-stop w LAD z cewkami S i R](../.img/start-stop-lad-sr-PL.svg "max_h=90")
+![Start-stop w LAD z cewkami S i R](.img/start-stop-lad-sr-PL.svg "max_h=90")
 <!-- /group -->
 
 Cewka `S` _(set)_ ustawia `motor_running`, a zmienna pozostaje ustawiona, dopóki nie skasuje jej cewka `R` _(reset)_.

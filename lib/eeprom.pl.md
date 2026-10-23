@@ -1,4 +1,4 @@
----
+<!--
 id: EEPROM
 title: Emulacja EEPROM w pamięci flash
 version: 0.6.0
@@ -11,17 +11,17 @@ updated: 2026-10-22
 logo: opencplc.svg
 subject: Jak EEPROM przechowuje ustawienia pod kluczami w pamięci flash mikrokontrolera i jak obsługuje zanik zasilania
 keywords: EEPROM, emulacja, pamięć flash, klucz, wartość, komórka, przepisanie, generacja, zanik zasilania, OpenCPLC
----
+-->
 
 # Emulacja EEPROM w pamięci flash
 
 EEPROM przechowuje w pamięci flash mikrokontrolera ustawienia pod 32-bitowymi kluczami, na przykład wartość zadaną, kalibrację albo licznik.
 Mikrokontroler nie ma własnej pamięci EEPROM, dlatego biblioteka emuluje ją w pamięci flash.
-Podobnie jak [PDB](pdb.pl.md), niczego nie zmienia w zapisanych danych: nowa wartość trafia do nowej komórki, a odczyt bierze najnowszą.
+Podobnie jak [PDB](pdb.pl), niczego nie zmienia w zapisanych danych: nowa wartość trafia do nowej komórki, a odczyt bierze najnowszą.
 
 ## Komórki i połowy
 
-![Połowy EEPROM](../.img/eeprom-halves-PL.svg)
+![Połowy EEPROM](.img/eeprom-halves-PL.svg)
 
 - Magazyn zajmuje parzystą liczbę stron pamięci flash i dzieli je na dwie połowy, A i B. Do jednej trafiają zapisy, druga pozostaje skasowana.
 - Każdy zapis dodaje jedną 8-bajtową komórkę: klucz i wartość, po 4 bajty. Ponowny zapis klucza zajmuje nową komórkę, a obowiązuje najnowsza.
@@ -30,7 +30,7 @@ Podobnie jak [PDB](pdb.pl.md), niczego nie zmienia w zapisanych danych: nowa war
 
 ## Przepisanie
 
-![Przepisanie pełnej połowy](../.img/eeprom-rewrite-PL.svg)
+![Przepisanie pełnej połowy](.img/eeprom-rewrite-PL.svg)
 
 Gdy aktywna połowa się zapełni, EEPROM przepisuje ją do drugiej w tej kolejności:
 
@@ -44,7 +44,7 @@ Klucz, który nie mieści się w połowie, przepada przy przepisaniu, dlatego zb
 
 ## Zanik zasilania
 
-![Zanik zasilania](../.img/eeprom-power-cut-PL.svg)
+![Zanik zasilania](.img/eeprom-power-cut-PL.svg)
 
 Zasilanie może zaniknąć w dowolnej chwili. Przy następnym starcie `EEPROM_Init` odczytuje obie połowy i rozpoznaje, co było w toku:
 

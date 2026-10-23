@@ -1,4 +1,4 @@
----
+<!--
 id: FLASH
 title: Sterownik pamięci flash
 version: 0.6.0
@@ -11,18 +11,18 @@ updated: 2026-10-21
 logo: opencplc.svg
 subject: Jak FLASH kasuje strony, zapisuje podwójne słowa, odczytuje je przez ECC i przechowuje jeden rekord
 keywords: FLASH, pamięć flash, strona, podwójne słowo, ECC, NMI, rekord, zanik zasilania, OpenCPLC
----
+-->
 
 # Sterownik pamięci flash
 
 FLASH to najniższa warstwa przechowywania danych w Core: kasuje strony, zapisuje podwójne słowa i odczytuje je przez ECC.
-Na nim działają [PDB](../lib/pdb.pl.md) i [EEPROM](../lib/eeprom.pl.md), a `FLASH_Save` przechowuje jeden rekord dowolnego rozmiaru.
+Na nim działają [PDB](pdb.pl) i [EEPROM](eeprom.pl), a `FLASH_Save` przechowuje jeden rekord dowolnego rozmiaru.
 Jak zeszyt pisany długopisem, pamięć flash przyjmuje podwójne słowo raz, a skasować można tylko całą stronę.
 
 <!-- group -->
 ## Strony i podwójne słowa
 
-![Strona i podwójne słowo](../.img/flash-page-PL.svg)
+![Strona i podwójne słowo](.img/flash-page-PL.svg)
 <!-- /group -->
 
 - Pamięć flash dzieli się na strony: `2kB` w STM32G0 i `4kB` w STM32WB. `FLASH_PAGES` podaje ich liczbę, w WB tylko strony rdzenia aplikacji, poniżej obszaru stosu radiowego.
@@ -33,7 +33,7 @@ Jak zeszyt pisany długopisem, pamięć flash przyjmuje podwójne słowo raz, a 
 <!-- group -->
 ## Odczyt przez ECC
 
-![Odczyt przez ECC](../.img/flash-read-PL.svg)
+![Odczyt przez ECC](.img/flash-read-PL.svg)
 <!-- /group -->
 
 Zapis przerwany resetem albo zanikiem zasilania może zostawić podwójne słowo, którego ECC nie odczyta, a w STM32 taki odczyt wywołuje NMI, które zatrzymuje układ.
@@ -46,7 +46,7 @@ Zapis przerwany resetem albo zanikiem zasilania może zostawić podwójne słowo
 <!-- group -->
 ## Rekord
 
-![Rekord na stronie](../.img/flash-record-PL.svg)
+![Rekord na stronie](.img/flash-record-PL.svg)
 <!-- /group -->
 
 `FLASH_Save` przechowuje jeden rekord, od bajtu do kilku stron: kasuje strony, zapisuje treść, a nagłówek z rozmiarem i jego dopełnieniem zapisuje na końcu.
@@ -60,7 +60,7 @@ Zapis przerwany resetem albo zanikiem zasilania może zostawić podwójne słowo
 <!-- group -->
 ## Zanik zasilania
 
-![Zanik zasilania](../.img/flash-power-cut-PL.svg)
+![Zanik zasilania](.img/flash-power-cut-PL.svg)
 <!-- /group -->
 
 - Przy kasowaniu: strona nie jest skasowana w całości. `FLASH_Erase` traktuje bit poprawiony przez ECC jako nieskasowany, więc kasuje stronę ponownie zamiast ją pominąć.
